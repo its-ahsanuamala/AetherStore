@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Aether Store — SINCE 2017</title>
+<style>
+.price-content {
+  max-height: 280px;           /* batasi tinggi kartu */
+  display: flex;
+  flex-direction: column;
+}
+
+.price-content ul {
+  overflow-y: auto;            /* aktifkan scroll */
+  max-height: 200px;           /* area khusus list */
+  padding-right: 10px;         /* agar scroll tidak menutupi text */
+}
+
+/* Tambahan styling scroll agar rapi (opsional) */
+.price-content ul::-webkit-scrollbar {
+  width: 6px;
+}
+.price-content ul::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 4px;
+}
+.price-card {
+  max-height: 330px;
+}
+#toTopBtn {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 40%;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  /* UI cocok: neon biru-pink elegan */
+  background: rgba(255, 20, 147, 0.18);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 20, 147, .6),
+              0 0 20px rgba(0, 238, 255, .5);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 300;
+  transition: all .35s ease;
+  visibility: hidden;
+  opacity: 0;
+  z-index: 9999;
+  animation: bubbleFloat 4s infinite ease-in-out;
+}
+
+/* Hover Glow */
+#toTopBtn:hover {
+  transform: scale(1.15) translateY(-4px);
+  background: rgba(255, 20, 147, 0.35);
+  box-shadow: 0 0 14px rgba(255, 20, 147, .7),
+              0 0 28px rgba(0, 238, 255, .6);
+}
+
+/* Bubble Float Animation */
+@keyframes bubbleFloat {
+  0%, 100% { transform: translateY(0);}
+  50% { transform: translateY(-6px);}
+}
+.modeToggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Tombol hati */
+.heart-btn {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg,#FF8AD8,#8AD7FF,#C087FF);
+  border: none;
+  cursor: pointer;
+  transform: rotate(-45deg);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 0 12px rgba(255,138,216,0.6);
+}
+
+/* Buat bentuk hati */
+.heart-btn::before,
+.heart-btn::after {
+  content: "";
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  background: inherit;
+  border-radius: 50%;
+}
+.heart-btn::before {
+  top: 0;
+  left: 0;
+}
+.heart-btn::after {
+  top: 0;
+  right: 0;
+}
+
+/* Icon tetap tegak */
+.heart-btn span, .heart-btn {
+  transform: rotate(45deg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+}
+
+/* Hover efek */
+.heart-btn:hover {
+  transform: rotate(-45deg) scale(1.15);
+  box-shadow: 0 0 20px rgba(255,140,200,0.8), 0 0 30px rgba(138,215,255,0.7);
+}
+
+/* Glow animasi */
+.heart-btn {
+  animation: heartGlow 2.5s infinite alternate;
+}
+
+@keyframes heartGlow {
+  0% {
+    box-shadow: 0 0 8px rgba(255,138,216,0.5);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(255,138,216,0.8);
+  }
+  100% {
+    box-shadow: 0 0 12px rgba(255,138,216,0.6);
+  }
+}
+/* ---------------------------
+   Theme variables (perbaikan)
+   --------------------------- */
+:root{
+  --bg-light: #87CEFA;     /* mode siang */
+  --font-light: #ffffff;   /* font siang putih */
+  --bg-dark: #0A001F;      /* mode malam background */
+  --card-dark: #250021;
+  --accent1: #FF8AD8;      /* pink */
+  --accent2: #8AD7FF;      /* blue */
+  --accent3: #C087FF;      /* purple */
+  --radius: 12px;
+}
+
+/* ---------------------------
+   Global
+   --------------------------- */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:var(--bg-light);
+  color:var(--font-light);
+  transition: all 0.35s ease;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+body.night{
+  background:var(--bg-dark);
+  color:#fff;
+}
+
+.wrap{max-width:1100px;margin:18px auto;padding:18px;}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.logoBox{display:flex;align-items:center;gap:12px;cursor:pointer;}
+.logoBox img{width:58px;height:58px;border-radius:12px;object-fit:cover}
+.brand{font-weight:700;font-size:18px;}
+.tag{font-size:12px;color:rgba(255,255,255,0.9);opacity:0.95}
+.clock{font-size:14px;font-weight:500}
+.modeToggle{display:flex;gap:6px}
+.modeToggle button{padding:6px 10px;border-radius:8px;border:none;cursor:pointer;background:transparent;color:inherit}
+
+/* ---------------------------
+   Hero slider banner (top)
+   --------------------------- */
+.slider{position:relative;width:100%;overflow:hidden;border-radius:12px}
+.slides{display:flex;transition:transform 0.5s ease}
+.slide{min-width:100%;user-select:none}
+.slide img{width:100%;display:block;border-radius:12px;object-fit:cover}
+.prev,.next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.25);color:#fff;border:none;font-size:30px;padding:10px 14px;cursor:pointer;border-radius:10px;z-index:10}
+.prev{left:10px} .next{right:10px}
+
+/* ---------------------------
+   Product carousel (1-row swipe)
+   --------------------------- */
+.carousel-container{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  padding:14px 0;
+}
+
+.carousel{
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  padding:12px;
+  -webkit-overflow-scrolling:touch;
+}
+.carousel::-webkit-scrollbar{display:none}
+
+/* single card / item */
+.item{
+  flex:0 0 160px;
+  scroll-snap-align:center;
+  background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border-radius:14px;
+  padding:12px;
+  text-align:center;
+  transition:transform .25s ease, box-shadow .25s ease;
+  min-width:160px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+.item:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 12px 28px rgba(0,0,0,0.12)}
+.item img{width:70px;height:70px;border-radius:12px;margin-bottom:8px;object-fit:cover}
+
+/* nav buttons for product slider */
+.nav{
+  position:absolute;top:45%;transform:translateY(-50%);
+  background:rgba(0,0,0,0.28); color:#fff; font-size:20px;
+  padding:8px 10px;border:none;cursor:pointer;border-radius:10px;z-index:10;
+}
+.nav.prev{left:4px}
+.nav.next{right:4px}
+
+/* ---------------------------
+   Cards (fallback / older styles removed duplicates)
+   --------------------------- */
+.card{
+  border-radius:12px;padding:12px;text-align:center;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+/* price */
+.price{color:var(--accent2);font-weight:700}
+
+/* ---------------------------
+   Kawaii button gradient (global)
+   --------------------------- */
+.btn{
+  display:inline-block;padding:10px 14px;border-radius:14px;border:none;
+  background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3));
+  color:#fff;font-weight:700;cursor:pointer;text-decoration:none;
+  transition:transform .22s ease, box-shadow .22s ease;
+}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 22px rgba(192,100,200,0.18)}
+
+/* secondary button style (outline) */
+.btn-outline{
+  background:transparent;border:1px solid rgba(255,255,255,0.14);color:inherit;padding:10px 12px;border-radius:12px;
+}
+
+/* muted text */
+.muted{color:rgba(255,255,255,0.85);font-size:13px}
+
+/* ---------------------------
+   Form styles: light (day) & night
+   --------------------------- */
+form{padding:14px;border-radius:12px;transition:all .25s ease}
+form.light{
+  background: rgba(255,255,255,0.15);
+  color:var(--font-light);
+  backdrop-filter: blur(6px);
+}
+form.night{
+  background: #FF69B4; /* permintaan: form malam pink */
+  color:#fff;
+}
+
+/* inputs */
+input, select, textarea{
+  width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);
+  background:transparent;color:inherit;margin-top:6px;
+}
+/* Outline hitam untuk semua input termasuk password */
+input[type="password"]:focus {
+  border-color: rgba(0,0,0,1);      /* garis hitam solid */
+  box-shadow: 0 0 6px rgba(0,0,0,0.6); /* efek glow hitam */
+  outline: none;                     /* hilangkan garis default browser */
+  transition: border-color 0.3s, box-shadow 0.3s;
+}input[type="password"] {
+  border: 1px solid rgba(0,0,0,1); /* garis hitam selalu */
+}
+
+/* admin WA (kawaii) */
+/* Floating WhatsApp kawaii */
+/* Floating WhatsApp kawaii */
+aside.admin-wa{
+  position:fixed;
+  bottom:18px;
+  right:18px;
+  z-index:1200;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* Bubble tulisan */
+#waLabel{
+  padding:8px 14px;
+  font-size:14px;
+  font-weight:700;
+  border-radius:14px;
+  color:#fff;
+  background:linear-gradient(120deg,#FF8AD8,#8AD7FF,#C087FF);
+  box-shadow:0 6px 14px rgba(255,120,200,0.35);
+  animation:slideBubble .6s ease, fadeOut 1s ease 5s forwards;
+  white-space:nowrap;
+  opacity:0;
+  animation-fill-mode:forwards;
+}
+
+/* efek masuk */
+@keyframes slideBubble {
+  0%{opacity:0;transform:translateX(20px);}
+  100%{opacity:1;transform:translateX(0);}
+}
+
+/* hilang pelan */
+@keyframes fadeOut {
+  to {opacity:0; transform:translateX(10px);}
+}
+
+#waFloat{
+  width:60px;
+  height:60px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:50%;
+  background:linear-gradient(135deg,#FF8AD8,#8AD7FF,#C087FF);
+  box-shadow:0 8px 18px rgba(255,120,200,0.45);
+  transition:0.3s;
+}
+
+#waFloat img{
+  width:30px;height:30px;filter:invert(1) brightness(3);
+}
+
+#waFloat:hover{
+  transform:scale(1.15) translateY(-4px);
+  box-shadow:0 12px 24px rgba(255,120,200,0.6);
+}
+
+/* admin popup */
+#adminPopup{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:rgba(255,255,255,0.98);color:#000;padding:18px;border-radius:12px;z-index:10000;width:300px;box-shadow:0 12px 40px rgba(0,0,0,0.25)}
+body.night #adminPopup{background:rgba(30,0,30,0.95);color:#fff}
+
+.order-banner {
+  padding: 10px 18px;
+  text-align:center;
+  border-radius: 50px;
+  font-size:20px;
+  font-weight:900;
+  background: linear-gradient(90deg,#FF8AD8,#8AD7FF,#C087FF);
+  color:white;
+  box-shadow:0 0 15px rgba(255,140,200,0.6);
+  margin: 15px auto;
+}
+/* footer */
+footer{text-align:center;margin-top:16px;color:rgba(255,255,255,0.9);font-size:13px}
+
+/* Responsive tweak */
+@media (max-width:520px){
+  .item{flex:0 0 140px;min-width:140px}
+  .carousel{gap:10px;padding:8px}
+  .logoBox img{width:48px;height:48px}
+}
+.kawaii-animate {
+  font-family: 'Poppins', sans-serif;
+  font-size: 32px;
+  font-weight: 900;
+  text-transform: uppercase;
+  background: linear-gradient(90deg,#FF8AD8,#8AD7FF,#C087FF);
+  -webkit-background-clip: text;
+  color: transparent;
+  position: relative;
+  display: inline-block;
+  letter-spacing: 2px;
+  padding: 4px 8px;
+
+  /* Outer white stroke */
+  -webkit-text-stroke: 2px #ffffff;
+
+  /* Glow neon */
+  text-shadow: 0 0 12px rgba(255, 150, 220, 0.9), 
+               0 0 22px rgba(138, 215, 255, 0.9);
+
+  animation: pulse 2.3s infinite ease-in-out, shine 4s infinite linear;
+}
+
+/* Pulse neon */
+@keyframes pulse {
+  0%, 100% { filter: brightness(1) blur(0px); }
+  50% { filter: brightness(1.6) blur(1px); }
+}
+
+/* Shine horizontal */
+@keyframes shine {
+  0% {background-position: 0% 50%;}
+  100% {background-position: 200% 50%;}
+}
+
+/* Sparkle emoji */
+.kawaii-animate::after {
+  content: "✨";
+  position: absolute;
+  top: -14px;
+  right: -18px;
+  font-size: 20px;
+  animation: sparkle 1.8s infinite ease-in-out;
+}
+
+@keyframes sparkle {
+  0% {opacity: 0; transform: scale(0) rotate(0deg);}
+  50% {opacity: 1; transform: scale(1.3) rotate(25deg);}
+  100% {opacity: 0; transform: scale(0) rotate(0deg);}
+}
+.premium-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.premium-card {
+  background: rgba(255,255,255,0.06);
+  border-radius: 18px;
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+  perspective: 900px;
+  cursor: pointer;
+}
+
+.premium-card .front, .premium-card .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  transition: transform .6s;
+}
+
+.premium-card .front {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(6px);
+}
+
+.premium-card .back {
+  transform: rotateY(180deg);
+  background: linear-gradient(130deg,#FF8AD8,#8AD7FF,#C087FF);
+  color:white;
+  box-shadow:0 0 20px rgba(200,100,255,0.5);
+}
+
+.premium-card:hover .front { transform: rotateY(180deg); }
+.premium-card:hover .back { transform: rotateY(360deg); }
+
+.premium-card img {
+  width:70px;
+  height:70px;
+  border-radius:14px;
+  margin-bottom:10px;
+  object-fit:cover;
+}
+.bubble-container {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:18px;
+  padding: 15px 10px;
+}
+
+.bubble {
+  width:100px;
+  height:100px;
+  background: radial-gradient(circle,#FF8AD8,#8AD7FF,#C087FF);
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  box-shadow:0 0 18px rgba(255,140,200,0.7);
+  animation: float 3s infinite ease-in-out;
+  position:relative;
+}
+
+.bubble:nth-child(odd) { animation-delay:0.4s; }
+.bubble:nth-child(even) { animation-delay:1s; }
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+.bubble img {
+  width:55px;
+  height:55px;
+  border-radius:15px;
+  object-fit:cover;
+  margin-bottom:5px;
+}
+
+.bubble span {
+  font-size:14px;
+  font-weight:800;
+  color:white;
+  text-shadow:0 0 6px rgba(0,0,0,0.6);
+}
+
+.bubble:hover {
+  transform:scale(1.15);
+  transition:0.3s;
+  box-shadow:0 0 25px rgba(255,200,255,0.9);
+}
+#kawaiiClock {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+
+  font-size: 10px;
+  font-weight: 400;
+  color: white;
+  letter-spacing: 1px;
+
+  border: 1.5px solid rgba(255,255,255,0.35);
+  box-shadow: 0 0 10px rgba(255,140,200,0.5);
+
+  animation: softPulse 3.5s infinite ease-in-out;
+  z-index: 999;
+}
+
+.iconClock, .iconDate {
+  font-size: 10px;
+  animation: jelly 1.8s infinite ease-in-out;
+  filter: drop-shadow(0 0 6px rgba(255,255,255,0.7));
+}
+
+#clockText {
+  text-shadow:0 0 6px rgba(255,255,255,0.7);
+}
+
+#dateText {
+  opacity: 0.95;
+}
+
+@keyframes softPulse {
+  0%,100% { box-shadow:0 0 10px rgba(255,140,200,0.5); }
+  50%     { box-shadow:0 0 16px rgba(138,215,255,0.6); }
+}
+
+@keyframes jelly {
+  0%,100% { transform:scale(1); }
+  50%     { transform:scale(1.15); }
+}
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+h1, h2, h3, .title {
+  font-family: 'Montserrat Alternates', sans-serif;
+  font-weight: 800;
+}
+
+.menu-title, .section-title {
+  font-family: 'Quicksand', sans-serif;
+}
+
+.button, .badge, .category {
+  font-family: 'Fredoka', sans-serif;
+}
+.reset-btn {
+  background: linear-gradient(90deg,#FF8AD8,#8AD7FF,#C087FF);
+  background-size: 200%;
+  border: none;
+  color: white;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 45px;
+  cursor: pointer;
+  letter-spacing: 1px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  box-shadow: 0 0 12px rgba(255,140,200,0.6);
+  transition: 0.25s ease;
+  animation: gradientMove 5s infinite linear;
+}
+
+.reset-btn .icon {
+  font-size: 16px;
+  animation: iconSpin 2.2s infinite ease-in-out;
+}
+
+.reset-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 18px rgba(138,215,255,0.9),
+              0 0 25px rgba(255,140,200,0.8);
+}
+
+.reset-btn:active {
+  transform: scale(0.95);
+}
+
+@keyframes iconSpin {
+  0%,100% { transform: rotate(0deg); }
+  50% { transform: rotate(180deg); }
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0%; }
+  100% { background-position: 300%; }
+}
+/* Outline Pink + animasi saat fokus */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #FF8AD8; /* warna pink */
+  box-shadow: 0 0 8px rgba(255,138,216,0.6); /* efek glow */
+  outline: none; /* hilangkan garis default browser */
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Untuk efek animasi “pulse” glow */
+input:focus {
+  animation: pinkGlow 1.2s infinite alternate;
+}
+
+@keyframes pinkGlow {
+  0% {
+    box-shadow: 0 0 4px rgba(255,138,216,0.4);
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(255,138,216,0.7);
+  }
+  100% {
+    box-shadow: 0 0 8px rgba(255,138,216,0.5);
+  }
+}
+/* Jarak antar input dan tombol */
+input[type="password"] {
+  margin-bottom: 16px; /* jarak ke tombol login */
+}
+
+/* Atau langsung untuk semua input */
+input {
+  margin-top: 6px;
+  margin-bottom: 40px; /* jarak bawah input ke elemen berikutnya */
+}
+.review-slider-container {
+  width: 100%;
+  margin: 18px auto 0;
+  text-align: center;
+}
+
+.review-title {
+  font-size: 18px;
+  font-weight: 900;
+  margin-bottom: 10px;
+  color: #fff;
+  text-shadow: 0 0 8px #fff, 0 0 18px #FF8AD8;
+  background: linear-gradient(90deg,#FF8AD8,#8AD7FF,#C087FF);
+  padding: 8px 14px;
+  border-radius: 50px;
+  width: fit-content;
+  margin: auto;
+  animation: shineTitle 6s infinite linear;
+  box-shadow: 0 0 12px rgba(255,140,200,0.6);
+}
+
+.review-slider {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  padding: 12px 0;
+  position: relative;
+}
+
+.review-slide {
+  min-width: 100%;
+  padding: 14px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 0 7px #fff;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 0 18px rgba(255,140,200,0.6);
+  animation: reviewSlide 18s infinite linear;
+}
+
+@keyframes reviewSlide {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-100%); }
+  50% { transform: translateX(-200%); }
+  75% { transform: translateX(-300%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes shineTitle {
+  0% { filter: brightness(0.9); }
+  50% { filter: brightness(1.3); }
+  100% { filter: brightness(0.9); }
+}
+/* Pricelist General */
+.pricelist-section {
+  width: 90%; margin: 20px auto;
+  backdrop-filter: blur(12px);
+}
+
+.price-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.5em;
+  margin-bottom: 15px;
+}
+
+/* Card */
+.price-card {
+  margin: 10px 0;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: .3s;
+  border: 2px solid rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(18px);
+}
+
+/* Dark Mode Support */
+body.dark .price-card {
+  background: rgba(50, 35, 70, 0.35);
+  border-color: rgba(255,255,255,0.1);
+}
+
+.price-header {
+  padding: 12px 18px;
+  font-weight: 600;
+  font-size: 1.1em;
+  color: var(--text-color);
+}
+
+/* Hidden Content */
+.price-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .4s ease, opacity .4s;
+  opacity: 0;
+}
+
+/* Active Animation */
+.price-card.active .price-content {
+  max-height: 400px;
+  opacity: 1;
+  padding: 10px 18px 18px 18px;
+}
+
+/* Text */
+.price-content ul {
+  padding: 0; margin: 0; list-style: none;
+}
+.price-content li {
+  padding: 4px 0;
+  display: flex; justify-content: space-between;
+  font-weight: 500;
+}
+
+/* Button */
+.order-btn {
+  margin-top: 10px;
+  width: 100%; padding: 10px;
+  border: none; border-radius: 12px;
+  font-weight: 600;
+  background: linear-gradient(45deg, #ff8adf, #8cd3ff);
+  color: white; cursor: pointer;
+  transition: .2s;
+}
+.order-btn:hover { transform: scale(1.03); }
+.price-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.4em;
+  padding: 10px 20px;
+  width: fit-content;
+  margin: 0 auto 15px auto;
+  border-radius: 50px;
+  color: #fff;
+  animation: gradientMove 5s infinite linear;
+  background: linear-gradient(60deg, #ff9ce6, #7dd6ff, #c69bff, #ff9ce6);
+  background-size: 300% 300%;
+  box-shadow: 0 0 10px rgba(255, 185, 255, 0.6),
+              0 0 18px rgba(155, 225, 255, 0.4);
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}body.dark .price-title {
+  color: #fff;
+  box-shadow: 0 0 14px rgba(255, 200, 255, 0.6),
+              0 0 20px rgba(100, 100, 255, 0.4);
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header> 
+    <div class="logoBox" id="logoBox">
+      <img src="https://iili.io/fTC05G4.png" alt="Logo">
+      <div>
+        <div class="brand">Aether Store</div> 
+        <div class="tag">Topup All Games • Joki & Jasa • Sell App Pemium</div>
+      </div>
+    </div>
+
+    <div class="rightHeader" style="display:flex;align-items:center;gap:10px">
+<div id="kawaiiClock">
+  <span class="iconDate">📅</span>
+  <span id="dateText"></span>
+  <span class="iconClock">⏰</span>
+  <span id="clockText"></span>
+</div>
+   <div class="modeToggle">
+  <button class="heart-btn day" onclick="setTheme('day')" title="Siang">☀️</button>
+  <button class="heart-btn night" onclick="setTheme('night')" title="Malam">🌙</button>
+</div>
+  </header>
+
+  <main class="hero">
+    <section class="panel" style="margin-top:12px">
+ <center> <div class="brand kawaii-animate">Aether Store</div>
+    <center>  <p class="sub muted">100% Secure • Trusted Seller • Authentic </p><center>
+
+      <!-- Banner slider -->
+      <div class="slider" id="slider" aria-hidden="false" style="margin-top:12px">
+        <div class="slides">
+          <div class="slide"><img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1764986741/Tanpa_judul_1280_x_427_piksel_1280_x_427_piksel_rwturk.png" alt="Banner 1"></div>
+          <div class="slide"><a href="https://discord.gg/9C3GUKTYg" target="_blank" rel="noopener"><img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1764985764/Tanpa_judul_1280_x_427_piksel_jvtxfs.png" alt="Banner 2"></a></div>
+          <div class="slide"><img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1764981439/Tanpa_judul_1280_x_427_piksel_cmkapb.png" alt="Banner 3"></div>
+        </div>
+        <button class="prev" aria-label="Previous">‹</button>
+        <button class="next" aria-label="Next">›</button>
+      </div>
+
+      <!-- Produk: carousel 1 baris -->
+      <section style="margin-top:18px;">
+      
+<div class="order-banner title-section">
+  🎮 Games 🎮
+</div>
+        <div class="carousel-container" aria-label="Daftar produk">
+          <button class="nav prev" id="productPrev" aria-label="Prev">‹</button>
+          <div class="carousel" id="productSlider">
+            <!-- Mobile Legends -->
+            <div class="item">
+              <img src="https://i.pinimg.com/736x/15/4f/a0/154fa049c64aacdd51b03b7720900fe5.jpg" alt="ML">
+              <h4>Mobile Legends</h4>
+              <p class="muted">Diamond / Starlight</p>
+              <button class="btn" onclick="prefill('Mobile Legends','Diamond')">Order</button>
+            </div>
+
+            <!-- Roblox -->
+            <div class="item">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Roblox_Logo_2025.png" alt="Roblox">
+              <h4>Roblox</h4>
+              <p class="muted">Robux & Premium</p>
+              <button class="btn" onclick="prefill('Roblox','Robux')">Order</button>
+            </div>
+
+       <!-- PUBG Mobile -->
+            <div class="item">
+              <img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1765023388/IMG_0230_a0dcm7.webp" alt="ML">
+              <h4>PUBG Mobile </h4>
+              <p class="muted">UC </p>
+              <button class="btn" onclick="prefill('PubgM','UC')">Order</button>
+            </div>
+<!-- Zenles Zone Zero -->
+            <div class="item">
+              <img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1765024016/IMG_0242_gzxrjz.jpg" alt="ML">
+              <h4>Zenles Zone Zero </h4>
+              <p class="muted">MF </p>
+              <button class="btn" onclick="prefill('ZZZ','MF')">Order</button>
+            </div>
+<!-- Genshin Impact -->
+            <div class="item">
+              <img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1765024018/IMG_0241_judjqn.jpg" alt="GI">
+              <h4>Genshin Impact </h4>
+              <p class="muted">Crystal / Blessingwelkin </p>
+              <button class="btn" onclick="prefill('GI','crystal,blessing')">Order</button>
+            </div>
+
+            <!-- Free Fire -->
+            <div class="item">
+              <img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1765012240/IMG_0217_r6jdyk.jpg" alt="FF">
+              <h4>Free Fire</h4>
+              <p class="muted">Diamond / Membership</p>
+              <button class="btn" onclick="prefill('Free Fire','Diamond')">Order</button>
+            </div>
+
+            <!-- Add more items here by copying .item -->
+          </div>
+          <button class="nav next" id="productNext" aria-label="Next">›</button>
+        </div>
+      </section>
+<section style="margin-top: 18px;">
+<div class="order-banner title-section">
+  ✨ APP PREMIUM ✨
+</div>
+
+  <div class="carousel-container">
+    <button class="nav prev">‹</button>
+    <div class="carousel">
+
+      <!-- Netflix -->
+      <div class="item">
+        <img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1765015474/IMG_0224_wx3njk.jpg">
+        <h4>Netflix</h4>
+        <p>Premium & Private</p>
+        <button class="btn" onclick="prefill('Netflix','Premium')">Order</button>
+      </div>
+
+      <!-- Spotify -->
+      <div class="item">
+        <img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1765015032/IMG_0221_jogmqu.png">
+        <h4>Spotify</h4>
+        <p>Family / Individual</p>
+        <button class="btn" onclick="prefill('Spotify','Premium')">Order</button>
+      </div>
+
+      <!-- Canva -->
+      <div class="item">
+        <img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1765015033/IMG_0220_lplc0l.png">
+        <h4>Canva Pro</h4>
+        <p>Team / Edu Private</p>
+        <button class="btn" onclick="prefill('Canva Pro','1 Year')">Order</button>
+      </div>
+
+      <!-- Youtube -->
+      <div class="item">
+        <img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1765015032/IMG_0219_a6euzl.png">
+        <h4>YouTube Premium</h4>
+        <p>Family Slot</p>
+        <button class="btn" onclick="prefill('YouTube Premium','Slot')">Order</button>
+      </div>
+
+      <!-- CapCut -->
+      <div class="item">
+        <img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1765015031/IMG_0222_v05xfr.jpg">
+        <h4>CapCut Pro</h4>
+        <p>Login / TikTok</p>
+        <button class="btn" onclick="prefill('CapCut Pro','Premium')">Order</button>
+      </div>
+
+      <!-- VIDIO -->
+      <div class="item">
+        <img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1765015474/IMG_0225_kgsh7z.jpg">
+        <h4>VIDIO</h4>
+        <p>Premium</p>
+        <button class="btn" onclick="prefill('VIDIO Prem','Premium')">Order</button>
+      </div>
+    </div>
+    <button class="nav next">›</button>
+  </div>
+            <section style="margin-top:30px;">
+  <div class="order-banner">✨ APP PREMIUM ✨</div>
+
+  <div class="premium-grid">
+
+    <div class="premium-card">
+      <div class="front">
+        <img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1765015474/IMG_0226_a5ksjl.jpg">
+        <h4>LOKLOK</h4>
+      </div>
+      <div class="back">
+        <p>Premium UHD 4K</p>
+        <p>Start from 15.000</p>
+        <button class="btn" onclick="prefill('loklok','Premium')">Order</button>
+      </div>
+    </div>
+
+    <div class="premium-card">
+      <div class="front">
+        <img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1765015474/IMG_0228_kdaa8k.jpg">
+        <h4>WeTV</h4>
+      </div>
+      <div class="back">
+        <p>Premium Family/Individu</p>
+        <p>Mulai 7.000</p>
+        <button class="btn" onclick="prefill('WeTV','Premium')">Order</button>
+      </div>
+    </div>
+
+    <div class="premium-card">
+      <div class="front">
+        <img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1765015474/IMG_0227_exlub7.jpg">
+        <h4>Viu Premium</h4>
+      </div>
+      <div class="back">
+        <p>No Ads + Background Play</p>
+        <p>Mulai 9.000</p>
+        <button class="btn" onclick="prefill('viu','Premium')">Order</button>
+      </div>
+    </div>
+    <div class="premium-card">
+      <div class="front">
+        <img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1765015474/IMG_0223_eu8ttz.jpg">
+        <h4>Meitu Premium</h4>
+      </div>
+      <div class="back">
+        <p>No Ads + Background Play</p>
+        <p>Mulai 9.000</p>
+        <button class="btn" onclick="prefill('meitu','Premium')">Order</button>
+      </div>
+    </div>
+</section>
+
+<section id="premium">
+  <div class="order-banner">🏆JOKI/JASA🏆</div>
+
+  <div class="bubble-container">
+
+    <div class="bubble" onclick="prefill('jokiml','Premium')">
+      <img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1765018788/JOKI_TUGAS_-_3_ytm4ot.png">
+      <span>JOKI ML</span>
+    </div>
+
+    <div class="bubble" onclick="prefill('JokiML','Premium')">
+      <img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1765018788/JOKI_TUGAS_-_4_siz151.png">
+      <span>DANDAN ROBLOX</span>
+    </div>
+
+    <div class="bubble" onclick="prefill('YouTube Premium','Premium')">
+      <img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1765018787/JOKI_TUGAS_-_2_dovodt.png">
+      <span>JOKI OTHER</span>
+    </div>
+
+    <div class="bubble" onclick="prefill('Disney Hotstar','Premium')">
+      <img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1765018787/JOKI_TUGAS_-_1_wzuhij.png">
+      <span>JOKI TUGAS</span>
+    </div>
+
+    <div class="bubble" onclick="prefill('Viu','Premium')">
+      <img src="https://res.cloudinary.com/dwngmufqd/image/upload/v1765018786/JOKI_TUGAS_-_5_wdhi7g.png">
+      <span>SEWA APART</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRICELIST SECTION -->
+<section class="pricelist-section">
+  <h2 class="price-title">💎 Price List💎 </h2>
+
+  <!-- MLBB -->
+  <div class="price-card" onclick="togglePrice(this)">
+    <div class="price-header">📌 Mobile Legends</div>
+    <div class="price-content">
+      <ul>
+        <li>💠 85 Diamond — <span>Rp 30.000</span></li>
+        <li>💠 170 Diamond — <span>Rp 60.000</span></li>
+        <li>💠 429 Diamond — <span>Rp 135.000</span></li>
+        <li>💠 568 Diamond — <span>Rp 165.000</span></li>
+  <li>💠 2010 Diamond — <span>Rp 555.000</span></li>
+  <li>💠 4830 Diamond — <span>Rp 1.350.000</span></li>
+  <li>💠 9288 Diamond — <span>Rp 2.550.000</span></li>
+  <li>💠 14118 Diamond — <span>Rp 3.750.000</span></li>
+  <li>💠 WDP — <span>Rp 40.000</span></li>
+  <li>💠 Twilight — <span>Rp 165.000</span></li>
+  <li>💠 PO Starlight Basic — <span>Rp 50.000</span></li>
+ <li>💠 PO Starlight Premium — <span>Rp 100.000</span></li>
+      </ul>
+      <button class="order-btn">Order Sekarang</button>
+    </div>
+  </div>
+
+  <!-- Roblox -->
+  <div class="price-card" onclick="togglePrice(this)">
+    <div class="price-header">🧱 Roblox (Robux)</div>
+    <div class="price-content">
+      <ul>
+        <li>💎 500 Robux — <span>Rp 90.000</span></li>
+        <li>💎 1.000 Robux — <span>Rp 180.000</span></li>
+        <li>💎 5.000 Robux — <span>Rp 900.000</span></li>
+ <li>💎 10.000 Robux — <span>Rp 1.800.000</span></li>
+ <li>💎 100.000 Robux — <span>Rp 18.000.000</span></li>
+ <li>💎Premium+1k Robux — <span>Rp 180.000</span></li>
+ <li>💎Premium+2.2k Robux - <span>Rp 360.000</span></li>
+      </ul>
+      <button class="order-btn">Order Sekarang</button>
+    </div>
+  </div>
+<!-- PUBG Mobile -->
+<div class="price-card" onclick="togglePrice(this)">
+  <div class="price-header">🔫 PUBG Mobile (UC)</div>
+  <div class="price-content">
+    <ul>
+      <li>💠 60 UC — <span>Rp 12.000</span></li>
+      <li>💠 325 UC — <span>Rp 60.000</span></li>
+      <li>💠 660 UC — <span>Rp 115.000</span></li>
+      <li>💠 1800 UC — <span>Rp 290.000</span></li>
+      <li>💠 3850 UC — <span>Rp 580.000</span></li>
+      <li>💠 8100 UC — <span>Rp 1.150.000</span></li>
+    </ul>
+    <button class="order-btn">Order Sekarang</button>
+  </div>
+</div>
+<!-- Zenless Zone Zero -->
+<div class="price-card" onclick="togglePrice(this)">
+  <div class="price-header">⚡ Zenless Zone Zero</div>
+  <div class="price-content">
+    <ul>
+      <li>✨ 60 Polychrome — <span>Rp 14.000</span></li>
+      <li>✨ 300 Polychrome — <span>Rp 70.000</span></li>
+      <li>✨ 980 Polychrome — <span>Rp 180.000</span></li>
+      <li>✨ 1980 Polychrome — <span>Rp 350.000</span></li>
+      <li>✨ 3280 Polychrome — <span>Rp 550.000</span></li>
+      <li>✨ 6480 Polychrome — <span>Rp 1.050.000</span></li>
+    </ul>
+    <button class="order-btn">Order Sekarang</button>
+  </div>
+</div>
+<!-- Genshin Impact -->
+<div class="price-card" onclick="togglePrice(this)">
+  <div class="price-header">🌌 Genshin Impact</div>
+  <div class="price-content">
+    <ul>
+      <li>🌟 60 Genesis — <span>Rp 15.000</span></li>
+      <li>🌟 300 Genesis — <span>Rp 75.000</span></li>
+      <li>🌟 Blessing Welkin — <span>Rp 65.000</span></li>
+      <li>🌟 980 Genesis — <span>Rp 190.000</span></li>
+      <li>🌟 1980 Genesis — <span>Rp 360.000</span></li>
+      <li>🌟 6480 Genesis — <span>Rp 1.050.000</span></li>
+    </ul>
+    <button class="order-btn">Order Sekarang</button>
+  </div>
+</div>
+<!-- Free Fire -->
+<div class="price-card" onclick="togglePrice(this)">
+  <div class="price-header">🔥 Free Fire (Diamonds)</div>
+  <div class="price-content">
+    <ul>
+      <li>💎 50 Diamond — <span>Rp 9.000</span></li>
+      <li>💎 140 Diamond — <span>Rp 22.000</span></li>
+      <li>💎 355 Diamond — <span>Rp 52.000</span></li>
+      <li>💎 720 Diamond — <span>Rp 102.000</span></li>
+      <li>💎 2000 Diamond — <span>Rp 260.000</span></li>
+      <li>💎 5000 Diamond — <span>Rp 650.000</span></li>
+    </ul>
+    <button class="order-btn">Order Sekarang</button>
+  </div>
+</div>
+<!-- App Premium -->
+<div class="price-card" onclick="togglePrice(this)">
+  <div class="price-header">🎬 App Premium</div>
+  <div class="price-content">
+    <ul>
+      <li>Netflix 1 Bulan — <span>Rp 25.000</span></li>
+      <li>Spotify Premium — <span>Rp 15.000</span></li>
+      <li>Canva Pro — <span>Rp 30.000</span></li>
+      <li>Youtube Premium — <span>Rp 25.000</span></li>
+      <li>Capcut Pro — <span>Rp 15.000</span></li>
+      <li>Vidio Premier — <span>Rp 20.000</span></li>
+      <li>Loklok VIP — <span>Rp 10.000</span></li>
+      <li>WeTV VIP — <span>Rp 15.000</span></li>
+      <li>Viu Premium — <span>Rp 20.000</span></li>
+      <li>Meitu VIP — <span>Rp 25.000</span></li>
+    </ul>
+    <button class="order-btn">Order Sekarang</button>
+  </div>
+</div>
+<!-- Jasa Joki -->
+<div class="price-card" onclick="togglePrice(this)">
+  <div class="price-header">🎮 Joki Game & Lainnya</div>
+  <div class="price-content">
+    <ul>
+      <li>Joki ML Rank — <span>Dari Rp 15.000</span></li>
+      <li>Dandan Avatar Roblox — <span>Rp 5.000 — Rp 50.000</span></li>
+      <li>Joki Game Lain — <span>Bervariasi</span></li>
+      <li>Joki Tugas (SD – S3) — <span>Mulai Rp 20.000</span></li>
+      <li>Sewa Apartemen (Surabaya) — <span>Mulai Rp 50.000</span></li>
+    </ul>
+    <button class="order-btn">Order Sekarang</button>
+  </div>
+</div>
+</section>
+      <!-- Form Order -->
+      <section id="order-scroll" style="margin-top:18px;">
+   <div class="order-banner">
+  ✨ Ready to Order? ✨
+</div>
+        <p class="muted">Isi form lalu klik "Kirim ke WhatsApp"</p>
+      <form id="orderForm" class="light" onsubmit="event.preventDefault(); sendWhatsAppOrder()">
+
+<label class="field-title">🌸 Nama Kamu 🌸</label>
+<input id="custName" class="input-kawaii" placeholder="Tulis nama lengkap / nickname" required>
+  <label>Produk / Jasa</label>
+  <select id="prodSelect" required>
+    <option>Mobile Legends — Diamond</option>
+    <option>Roblox — Robux</option>
+       <option>PUBGM</option>
+          <option>FreeFire</option>
+             <option>Genshin Impact</option>
+          <option>ZZZ</option>
+        <option>Netflix</option>
+         <option>Spotify</option>
+         <option>Youtube</option>
+          <option>Canva</option>
+             <option>Meitu</option>
+           <option>weTV</option>
+           <option>VIDIO</option>
+              <option>VIU</option>
+          <option>LOKLOK</option>
+       <option>CAPCUT</option>
+       <option>Donate</option>
+    <option>Other</option>
+  </select>
+
+          <label>Detail (ID game, server, jumlah, rank)</label>
+          <textarea id="detail" rows="3" placeholder="ID 123456 / 86 Diamonds" required></textarea>
+
+          <label>Nominal (opsional)</label>
+          <input id="nominal" placeholder="Rp ...">
+
+          <label>Metode Pembayaran</label>
+          <select id="method">
+            <option>DANA</option>
+            <option>Gopay</option>
+            <option>ShopeePay</option>
+            <option>Transfer Bank</option>
+            <option>Lainnya</option>
+          </select>
+
+          <label>Nomor WhatsAppmu</label>
+          <input id="custWa" placeholder="0812xxxxxxx" required>
+
+          <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <button type="submit" class="btn">Kirim ke WhatsApp</button>
+        <button type="reset" class="reset-btn">
+  <span class="icon">↺</span> Reset Formulir
+</button>
+          </div>
+        </form>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- Admin WA (kawaii) -->
+<aside class="admin-wa">
+  <div id="waLabel">Chat Admin 💬</div>
+  <a href="https://wa.me/6287865185852" target="_blank" id="waFloat">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA">
+  </a>
+</aside>
+
+  <!-- Admin popup login -->
+  <div id="adminPopup" role="dialog" aria-hidden="true">
+    <h4>Admin Login</h4>
+    <input type="password" id="adminPass" placeholder="Password" />
+    <button class="btn" onclick="adminLogin()">Login</button>
+    <button class="btn-outline" onclick="closeAdmin()">Batal</button>
+  </div>
+<!-- REVIEW SECTION UNDER FORM -->
+<div id="reviewSection" class="review-section">
+  <div class="review-header" onclick="toggleReview()">
+    <div class="review-slider-container">
+  <h3 class="review-title">🌟 Review Pelanggan 🌟</h3>
+
+  <div class="review-slider">
+    <div class="review-slide">“Proses super cepat, terimakasih 💗” — Naya</div>
+    <div class="review-slide">“Murah dan terpercaya banget ⭐⭐⭐⭐⭐” — Adit</div>
+    <div class="review-slide">“Langganan terus, aman aman 🛡️✨” — Lala</div>
+    <div class="review-slide">“Pelayanan ramah dan fast respond 💖” — Riko</div>
+  </div>
+</div>
+
+  <footer>© <span id="year"></span> Aether Store ❤️ since 2017 — All rights reserved</footer>
+</div>
+
+<script>
+/* ---------------------------
+   Basic vars & year
+   --------------------------- */
+const ADMIN_WA = '6287865185852';
+document.getElementById('year').innerText = new Date().getFullYear();
+
+/* ---------------------------
+   Clock
+   --------------------------- */
+function updateClock() {
+  const now = new Date();
+
+  const dateOpt = { day: '2-digit', month: 'short', year: 'numeric' };
+  const formattedDate = now.toLocaleDateString('id-ID', dateOpt).replace(/\./g,'');
+
+  const formattedTime = new Intl.DateTimeFormat([], {
+    hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false,
+    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
+  }).format(now);
+
+  document.getElementById("dateText").textContent = formattedDate;
+  document.getElementById("clockText").textContent = formattedTime;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+/* ---------------------------
+   Theme toggle (siang/malam)
+   - Set body class and form class
+   --------------------------- */
+function setTheme(mode){
+  const form = document.getElementById('orderForm');
+  if(mode === 'night'){
+    document.body.classList.add('night');
+    form.classList.remove('light');
+    form.classList.add('night');
+  } else {
+    document.body.classList.remove('night');
+    form.classList.remove('night');
+    form.classList.add('light');
+    // ensure background matches variable (use CSS var primarily)
+    document.body.style.background = '';
+  }
+}
+
+/* ---------------------------
+   Prefill order helper
+   --------------------------- */
+function prefill(cat, short){
+  const sel = document.getElementById('prodSelect');
+  if(short){
+    sel.value = cat + ' — ' + short;
+  } else {
+    // try to set option that matches else just set custom via new option
+    let found = Array.from(sel.options).find(o => o.textContent.includes(cat));
+    if(found) sel.value = found.value || found.text;
+    else {
+      // add temporary option
+      const opt = document.createElement('option');
+      opt.text = cat + (short?(' — '+short):'');
+      opt.selected = true;
+      sel.add(opt, sel.options[sel.options.length]);
+    }
+  }
+  document.getElementById('detail').focus();
+  window.scrollTo({top:document.getElementById('order-scroll').offsetTop,behavior:'smooth'});
+}
+
+/* ---------------------------
+   Reset form (keamanan: hanya reset values, pertahankan kelas)
+   --------------------------- */
+function resetForm(){
+  const form = document.getElementById('orderForm');
+  form.querySelectorAll('input, textarea').forEach(i => i.value = '');
+  form.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+}
+
+/* ---------------------------
+   WhatsApp order builder
+   --------------------------- */
+function sendWhatsAppOrder(){
+  const name = encodeURIComponent(document.getElementById('custName').value || '-');
+  const product = encodeURIComponent(document.getElementById('prodSelect').value || '-');
+  const detail = encodeURIComponent(document.getElementById('detail').value || '-');
+  const nominal = encodeURIComponent(document.getElementById('nominal').value || '-');
+  const metode = encodeURIComponent(document.getElementById('method').value || '-');
+  const custWa = encodeURIComponent(document.getElementById('custWa').value || '-');
+
+  const text = `🔰 *AETHER STORE - ORDER*%0A👤 Nama: ${name}%0A🎮 Produk: ${product}%0Aℹ Detail: ${detail}%0A💵 Nominal: ${nominal}%0A💳 Metode: ${metode}%0A📱 Customer WA: ${custWa}%0A%0AMohon konfirmasi & berikut bukti pembayarannya. Terima kasih.`;
+
+  // open admin whatsapp with prefilled message
+  window.open(`https://wa.me/${ADMIN_WA}?text=${text}`, '_blank');
+}
+
+
+/* ---------------------------
+   Banner slider (top) - safe guards
+   --------------------------- */
+(function(){
+  const slider = document.getElementById("slider");
+  if(!slider) return;
+  const slides = slider.querySelector(".slides");
+  const all = slider.querySelectorAll(".slide");
+  if(!slides || !all.length) return;
+
+  let index = 0;
+  function updateSlide(){ slides.style.transform = `translateX(-${index*100}%)`; }
+
+  // autoplay
+  let auto = setInterval(()=>{ index = (index+1) % all.length; updateSlide(); }, 5000);
+
+  // prev/next
+  const prevBtn = slider.querySelector(".prev");
+  const nextBtn = slider.querySelector(".next");
+  if(prevBtn) prevBtn.onclick = () => { index = (index<=0)? all.length-1 : index-1; updateSlide(); resetAuto(); }
+  if(nextBtn) nextBtn.onclick = () => { index = (index>=all.length-1)? 0 : index+1; updateSlide(); resetAuto(); }
+
+  // swipe touch support
+  let startX = 0, isDown = false;
+  slider.addEventListener("touchstart", e => { startX = e.touches[0].clientX; isDown = true; });
+  slider.addEventListener("touchmove", e => {
+    if(!isDown) return;
+    const moveX = e.touches[0].clientX - startX;
+    if(Math.abs(moveX) > 60){
+      if(moveX > 0) index = (index<=0)? all.length-1 : index-1;
+      else index = (index>=all.length-1)? 0 : index+1;
+      updateSlide(); isDown = false; resetAuto();
+    }
+  });
+  slider.addEventListener("touchend", ()=> isDown = false);
+
+  function resetAuto(){
+    clearInterval(auto);
+    auto = setInterval(()=>{ index = (index+1) % all.length; updateSlide(); }, 5000);
+  }
+})();
+
+/* ---------------------------
+   Product slider navigation + drag (uses #productSlider)
+   --------------------------- */
+(function(){
+  const slider = document.getElementById('productSlider');
+  if(!slider) return;
+
+  // Prev/Next buttons scroll by card width
+  const prev = document.getElementById('productPrev');
+  const next = document.getElementById('productNext');
+  const cardWidth = 180; // approximate scroll step
+
+  if(next) next.addEventListener('click', ()=> slider.scrollBy({left: cardWidth, behavior:'smooth'}));
+  if(prev) prev.addEventListener('click', ()=> slider.scrollBy({left: -cardWidth, behavior:'smooth'}));
+
+  // drag with mouse
+  let isDown = false, startX = 0, scrollLeft = 0;
+  slider.addEventListener('mousedown', e => {
+    isDown = true; slider.classList.add('active');
+    startX = e.pageX - slider.offsetLeft;
+    scrollLeft = slider.scrollLeft;
+  });
+  slider.addEventListener('mouseleave', ()=> isDown = false);
+  slider.addEventListener('mouseup', ()=> isDown = false);
+  slider.addEventListener('mousemove', e => {
+    if(!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - slider.offsetLeft;
+    const walk = (x - startX) * 1.4;
+    slider.scrollLeft = scrollLeft - walk;
+  });
+
+  // touch
+  slider.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX;
+    scrollLeft = slider.scrollLeft;
+  });
+  slider.addEventListener('touchmove', e => {
+    const x = e.touches[0].clientX;
+    const walk = (x - startX) * 1.4;
+    slider.scrollLeft = scrollLeft - walk;
+  });
+})();
+document.querySelectorAll('.carousel-container').forEach(container => {
+  const carousel = container.querySelector('.carousel');
+  const prevBtn = container.querySelector('.prev');
+  const nextBtn = container.querySelector('.next');
+
+  nextBtn.addEventListener('click', () => {
+    carousel.scrollBy({ left: 200, behavior: 'smooth' });
+  });
+
+  prevBtn.addEventListener('click', () => {
+    carousel.scrollBy({ left: -200, behavior: 'smooth' });
+  });
+});
+
+/* ---------------------------
+   Hidden admin login (3x click on logo)
+   --------------------------- */
+let clickCount = 0;
+const logo = document.getElementById('logoBox');
+if(logo){
+  logo.addEventListener('click', ()=>{
+    clickCount++;
+    if(clickCount >= 3){
+      document.getElementById('adminPopup').style.display = 'block';
+      clickCount = 0;
+    }
+    // reset counter if not clicked rapidly
+    clearTimeout(window._logoClickTimer);
+    window._logoClickTimer = setTimeout(()=> clickCount = 0, 800);
+  });
+}
+function closeAdmin(){ document.getElementById('adminPopup').style.display = 'none'; }
+function adminLogin(){
+  const pass = document.getElementById('adminPass').value || '';
+  if(pass === '@Allahswt1'){ alert('Admin login berhasil!'); closeAdmin(); }
+  else alert('Password salah!');
+}
+function togglePrice(header) {
+  const card = header.parentElement;
+  card.classList.toggle("open");
+}
+/* ---------------------------
+   Accessibility: close popup on Esc
+   --------------------------- */
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') closeAdmin();
+});
+</script>
+<script>
+function togglePrice(card){
+  card.classList.toggle("active");
+}
+</script>
+<button id="toTopBtn" title="Kembali ke Atas">↑</button>
+<button id="toTopBtn" title="Back to Top">↑</button>
+<script>
+  window.addEventListener("scroll", () => {
+    const btn = document.getElementById("toTopBtn");
+    if (window.scrollY > 350) {
+      btn.style.opacity = "1";
+      btn.style.visibility = "visible";
+    } else {
+      btn.style.opacity = "0";
+      btn.style.visibility = "hidden";
+    }
+  });
+
+  document.getElementById("toTopBtn").onclick = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+</script>
+</body>
+</html>
